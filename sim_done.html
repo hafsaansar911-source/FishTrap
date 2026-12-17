@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thank you</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="loginbg"><div class="card login wide"><h2>{{ '✅ Well done!' if ev=='report' else '📘 Learning moment' }}</h2>
+<p>{{ 'Reporting suspicious messages is exactly right.' if ev=='report' else 'In a real attack, continuing could have exposed your account.' }}</p>
+<ul><li>Check the sender address and the real link destination before clicking.</li><li>Be suspicious of urgency, threats and prizes.</li><li>Open services by typing the address yourself, never via an unexpected message.</li><li>Use multi-factor authentication.</li></ul></div></body></html>

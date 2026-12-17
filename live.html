@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Live Monitoring{% endblock %}{% block body %}
+<div class="card"><span class="dot"></span> <b>Live</b> <span class="muted" id="ts">connecting…</span></div>
+<div class="grid4" id="cards"></div><div class="grid2"><div class="card"><h3>Risk distribution</h3><div id="dist"></div></div><div class="card"><h3>Open alerts</h3><div id="notes"></div></div></div>
+<div class="card"><h3>Activity feed</h3><table id="feed"></table></div>
+{% endblock %}{% block scripts %}<script>
+const $=id=>document.getElementById(id);
+function card(l,v,c){const d=document.createElement('div');d.className='card stat '+(c||'');d.innerHTML='<div class="v"></div><div class="l"></div>';d.firstChild.textContent=v;d.lastChild.textContent=l;return d}
+async function tick(){try{const s=await (await fetch('/api/live')).json();
+const c=$('cards');c.replaceChildren(card('Emails scanned',s.emails),card('URLs scanned',s.urls),card('Open alerts',s.open_alerts,'warn'),card('Open critical',s.critical,'crit'));
+const d=$('dist');d.replaceChildren();for(const [k,v] of Object.entries(s.dist)){const r=document.createElement('div');r.className='drow';r.innerHTML='<span></span><div class="bar lvl-'+k.toLowerCase()+'"><i></i></div><b></b>';r.children[0].textContent=k;r.querySelector('i').style.width=(s.total?v*100/s.total:0)+'%';r.children[2].textContent=v;d.append(r)}
+const n=$('notes');n.replaceChildren();if(!s.notes.length)n.textContent='No open alerts.';s.notes.forEach(x=>{const a=document.createElement('a');a.className='note-item lvl-'+x.level.toLowerCase();a.href='/alerts/'+x.id;a.textContent=x.level+' · '+x.score+' · '+x.reason;n.append(a)});
+const f=$('feed');f.replaceChildren();s.recent.forEach(x=>{const t=f.insertRow();t.insertCell().textContent=x.t;t.insertCell().textContent=x.k;t.insertCell().textContent=x.d});
+$('ts').textContent='updated '+new Date().toLocaleTimeString()+' (every 4s)'}catch(e){$('ts').textContent='connection lost, retrying…'}}
+tick();setInterval(tick,4000);</script>{% endblock %}

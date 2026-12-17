@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% from "_m.html" import result, csrf_field with context %}{% block title %}Email Address Checker{% endblock %}{% block body %}
+<form method="post" class="card">{{ csrf_field() }}<label>Email address<input name="address" type="text" maxlength="254" placeholder="someone@example.com" required></label><button class="btn">Check address</button>
+<p class="muted small">Offline: format, disposable list, lookalike domains. Online (needs internet): DNS existence, MX records. A valid format never proves a real mailbox or genuine owner.</p></form>
+{% if res %}{{ result(res) }}{% endif %}{% endblock %}

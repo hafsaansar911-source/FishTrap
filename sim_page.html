@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Training exercise</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="loginbg"><div class="card login wide"><div class="tag online">TRAINING EXERCISE</div><h2>{{ brand }}</h2><p>This is a <b>fictional</b> page created by PhishTrap AI for security-awareness training. No real company is involved.</p>
+<div class="flash warn">You clicked a simulated phishing link. In a real attack the next screen would ask for your password. <b>This page has no form and collects nothing.</b></div>
+<h3>Red flags in the message</h3><ul>{% for f in flags %}<li>{{f}}</li>{% endfor %}</ul><p>What would you do?</p>
+<form method="post" action="{{ url_for('sim_act', token=token) }}" class="row"><button class="btn" name="event" value="report">🚩 Report it as phishing</button><button class="btn ghost" name="event" value="proceed">➡️ I would have continued</button></form>
+<p class="muted small">Only an anonymous event name is recorded. No IP address, name or text.</p></div></body></html>

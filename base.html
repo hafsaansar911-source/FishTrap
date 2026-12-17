@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} · PhishTrap AI</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="shell">
+<aside class="side" id="side"><div class="brand">🛡️ PhishTrap <b>AI</b></div>
+<nav>{% for ep,label,icon in NAV %}<a href="{{ url_for(ep) }}" class="{{ 'on' if request.endpoint==ep }}">{{icon}} {{label}}{% if ep=='alerts' and open_alerts %}<span class="badge">{{open_alerts}}</span>{% endif %}</a>{% endfor %}</nav>
+<div class="who">{{ user.username }} · {{ user.role }}<br><a href="{{ url_for('logout') }}">Sign out</a></div></aside>
+<main><header class="top"><button class="burger" onclick="document.getElementById('side').classList.toggle('open')">☰</button><h1>{% block title2 %}{{ self.title() }}{% endblock %}</h1></header>
+{% for c,t in get_flashed_messages(with_categories=true) %}<div class="flash {{c}}">{{t}}</div>{% endfor %}
+{% block body %}{% endblock %}</main></div>{% block scripts %}{% endblock %}</body></html>

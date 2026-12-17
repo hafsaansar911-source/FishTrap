@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_m.html" import stat, dist with context %}{% block title %}Security Dashboard{% endblock %}{% block body %}
+<div class="grid4">{{ stat('Emails scanned', s.emails) }}{{ stat('URLs scanned', s.urls) }}{{ stat('Suspicious emails', s.susp_emails, 'warn') }}{{ stat('Suspicious URLs', s.susp_urls, 'warn') }}</div>
+<div class="grid4">{{ stat('Open alerts', s.open_alerts) }}{{ stat('Open critical alerts', s.critical, 'crit') }}{{ stat('Self-test passed', (s.st_pass ~ '/' ~ s.st_total) if s.st_total else 'not run') }}<div class="card stat"><a class="btn" href="{{ url_for('selftest') }}">Run self-test</a></div></div>
+<div class="grid2">{{ dist(s.dist, s.total) }}
+<div class="card"><h3>Latest notifications</h3>{% for n in s.notes %}<a class="note-item lvl-{{n.level|lower}}" href="{{ url_for('alert_detail', i=n.id) }}"><b>{{n.level}} · {{n.score}}</b> {{n.reason}}<br><small>{{n.created}} UTC</small></a>{% else %}<p class="muted">No open alerts. 🎉</p>{% endfor %}</div></div>
+<div class="card"><h3>Recent activity</h3><table>{% for r in s.recent %}<tr><td class="muted">{{r.t}}</td><td><span class="tag">{{r.k}}</span></td><td>{{r.d}}</td></tr>{% else %}<tr><td class="muted">Nothing yet. Try a scan.</td></tr>{% endfor %}</table></div>
+{% endblock %}

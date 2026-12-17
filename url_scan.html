@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "_m.html" import result, csrf_field with context %}{% block title %}URL Scanner{% endblock %}{% block body %}
+<form method="post" class="card">{{ csrf_field() }}<label>URL<input name="url" type="text" maxlength="2048" placeholder="https://example.com/login" required></label>
+<label class="chk"><input type="checkbox" name="trace"> Trace redirects (online: sends harmless HEAD requests only, never downloads the page)</label><button class="btn">Scan URL</button>
+<p class="muted small">The page is never opened. Threat intelligence is used only if GSB_API_KEY is configured; otherwise the result says so.</p></form>
+{% if res %}{{ result(res) }}{% endif %}{% endblock %}

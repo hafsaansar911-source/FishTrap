@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_m.html" import csrf_field with context %}{% block title %}Alert Center{% endblock %}{% block body %}
+<div class="tabs">{% for k in ['open','reviewed','all'] %}<a class="{{ 'on' if st==k }}" href="?status={{k}}">{{k|capitalize}}</a>{% endfor %}</div>
+<div class="card scroll"><table><tr><th>Time (UTC)</th><th>Level</th><th>Score</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for a in rows %}<tr><td>{{a.created}}</td><td><span class="tag lv-{{a.level|lower}}">{{a.level}}</span></td><td>{{a.score}}</td><td class="wrap"><a href="{{ url_for('alert_detail', i=a.id) }}">{{a.reason}}</a></td><td>{{ 'Reviewed by '~a.reviewed_by if a.reviewed else 'Open' }}</td>
+<td>{% if not a.reviewed and user.role=='admin' %}<form method="post" action="{{ url_for('alert_review', i=a.id) }}">{{ csrf_field() }}<button class="btn sm">Mark reviewed</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No alerts.</td></tr>{% endfor %}</table></div>{% endblock %}

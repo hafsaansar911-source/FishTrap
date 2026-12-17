@@ -1,0 +1,12 @@
+{% macro result(r) %}
+<div class="card result lvl-{{ r.level|lower }}"><div class="gauge"><div class="num">{{ r.score }}</div><div class="lbl">{{ r.level }}</div></div>
+<div class="rbody"><h3>{{ r.verdict }}{% if r.alerted %} <span class="tag online">alert created</span>{% endif %}</h3>
+<div class="bar"><i style="width:{{ r.score }}%"></i></div>
+{% if r.findings %}<ul class="findings">{% for f in r.findings %}<li><span class="pts">+{{ f.points }}</span><div><b>{{ f.rule }}</b> <span class="tag {{ f.source }}">{{ f.source }}</span><br>{{ f.text }}</div></li>{% endfor %}</ul>
+{% else %}<p>No suspicious indicators found by the enabled checks.</p>{% endif %}
+{% for n in r.notes %}<p class="note">ℹ️ {{ n }}</p>{% endfor %}
+{% if r.ai %}<div class="ai"><b>🧠 AI explanation</b><p>{{ r.ai }}</p></div>{% endif %}</div></div>
+{% endmacro %}
+{% macro csrf_field() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro stat(label, val, cls='') %}<div class="card stat {{cls}}"><div class="v">{{ val }}</div><div class="l">{{ label }}</div></div>{% endmacro %}
+{% macro dist(d, total) %}<div class="card"><h3>Risk distribution</h3>{% for k,v in d.items() %}<div class="drow"><span>{{k}}</span><div class="bar lvl-{{k|lower}}"><i style="width:{{ (v*100/total) if total else 0 }}%"></i></div><b>{{v}}</b></div>{% endfor %}</div>{% endmacro %}
